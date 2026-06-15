@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Bhanu Secondary School</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+        body { 
+            background-color: #f4f6f9; 
+            color: #333; 
+            line-height: 1.6; 
+        }
+        .developer-credit { 
+            background: #0d1b2a; 
+            color: #e0e1dd; 
+            text-align: center; 
+            padding: 10px 0; 
+            font-size: 0.95rem; 
+            font-weight: bold; 
+            letter-spacing: 2px; 
+            border-bottom: 3px solid #e0a96d; 
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+        }
+        nav { 
+            background: #1b263b; 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px;
+            align-items: center; 
+            padding: 15px 0; 
+            position: sticky; 
+            top: 41px; 
+            z-index: 1000; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+        }
+        nav button { 
+            background: none;
+            border: none;
+            color: #fff; 
+            font-size: 1rem;
+            font-weight: 600; 
+            padding: 10px 20px; 
+            cursor: pointer;
+            transition: 0.3s; 
+            border-radius: 4px; 
+        }
+        nav button:hover, nav button.active { 
+            background: #e0a96d; 
+            color: #1b263b; 
+        }
+        .hero { 
+            background: #1b263b; 
+            height: 30vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            color: white; 
+            text-align: center; 
+            padding: 20px; 
+            border-bottom: 5px solid #e0a96d;
+        }
+        .hero h1 { 
+            font-size: 3rem; 
+            margin-bottom: 10px; 
+            color: #e0a96d; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
+        }
+        .hero p { 
+            font-size: 1.2rem; 
+            max-width: 600px; 
+            letter-spacing: 1px;
+        }
+        .container { 
+            max-width: 1100px; 
+            margin: 40px auto; 
+            padding: 0 20px; 
+            min-height: 50vh;
+        }
+        .page-section {
+            display: none; 
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page-section.active-section {
+            display: block; 
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+            margin-top: 40px; 
+        }
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            border-top: 4px solid #1b263b; 
+        }
+        .card h3 { 
+            color: #1b263b; 
+            margin-bottom: 15px; 
+        }
+        .intro-banner-box {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .intro-banner-box img, .staff-banner { 
+            width: 100%; 
+            max-height: 550px; 
+            object-fit: cover; 
+            border-radius: 12px; 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15); 
+            margin-bottom: 40px; 
+        }
+        .intro-text { 
+            text-align: center; 
+            font-size: 1.15rem; 
+            max-width: 850px; 
+            margin: 0 auto 40px auto; 
+            color: #555; 
+        }
+        .teacher-highlights { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 25px; 
+        }
+        .highlight-box { 
+            background: #fff; 
+            padding: 25px; 
+            border-left: 5px solid #e0a96d; 
+            border-radius: 4px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04); 
+        }
+        .highlight-box h4 { 
+            color: #1b263b; 
+            margin-bottom: 10px; 
+        }
+        .profile-wrapper { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 50px; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+            align-items: center; 
+        }
+        .profile-image-container { 
+            flex: 1; 
+            min-width: 280px; 
+            text-align: center; 
+        }
+        .principal-img { 
+            width: 100%; 
+            max-width: 320px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15); 
+            border: 5px solid #fff; 
+            outline: 2px solid #e0a96d; 
+        }
+        .profile-details { 
+            flex: 2; 
+            min-width: 300px; 
+        }
+        .profile-details h2 { 
+            color: #1b263b; 
+            font-size: 2.5rem; 
+            margin-bottom: 5px; 
+        }
+        .subtitle { 
+            color: #e0a96d; 
+            font-weight: bold; 
+            font-size: 1.2rem; 
+            margin-bottom: 20px; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+        }
+        .message-content p { 
+            margin-bottom: 15px; 
+            color: #444; 
+        }
+        .quote-box { 
+            background: #f8f9fa; 
+            padding: 20px; 
+            border-left: 5px solid #1b263b; 
+            font-style: italic; 
+            margin: 25px 0; 
+            color: #555; 
+        }
+        footer { 
+            background: #1b263b; 
+            color: white; 
+            text-align: center; 
+            padding: 25px 0; 
+            margin-top: 60px; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="developer-credit">MADE BY SUDIP DAHAL</div>
+
+    <nav>
+        <button id="btn-home" class="nav-btn active" onclick="switchPage('home')">Introduction</button>
+        <button id="btn-teachers" class="nav-btn" onclick="switchPage('teachers')">Our Teachers</button>
+        <button id="btn-principal" class="nav-btn" onclick="switchPage('principal')">Principal's Message</button>
+    </nav>
+
+    <div class="hero">
+        <h1>Shree Bhanu Secondary School</h1>
+        <p>Shivasatakshi Municipality Ward No. 7, Laljhoda, Jhapa</p>
+    </div>
+
+    <div class="container">
+
+        <section id="page-home" class="page-section active-section">
+            <h2 style="text-align: center; color: #1b263b; font-size: 2.2rem; margin-bottom: 15px;">Welcome to Our Institution</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 30px auto; color: #666; font-size: 1.1rem;">
+                Shree Bhanu Secondary School is an exceptional pillar of academic growth located in the scenic and peaceful environment of Laljhoda, Jhapa. We pride ourselves on molding students into competitive, intellectual, and morally upright global citizens.
+            </p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Nursery to Class 12</h3>
+                    <p>We provide a continuous, high-quality educational framework starting from foundational early childhood education (Nursery) all the way up to advanced Higher Secondary certification (Class 12).</p>
+                </div>
+                <div class="card">
+                    <h3>Computer Engineering Pathway</h3>
+                    <p>Embracing a futuristic approach, we offer specialized tech courses in <strong>Computer Engineering</strong>. Our engineering wing provides students with practical technical knowledge and programming structures.</p>
+                </div>
+                <div class="card">
+                    <h3>Holistic Growth Environment</h3>
+                    <p>Beyond standard textbooks, our school incorporates clean learning facilities, open spaces, dedicated athletic layouts, and community-minded practices that foster critical thinkers.</p>
+                </div>
+            </div>
+
+            <div class="intro-banner-box">
+                <img src="1000002980.jfif" alt="Shree Bhanu Secondary School Staff">
+            </div>
+        </section>
+
+        <section id="page-teachers" class="page-section">
+            <h2 style="text-align: center; color: #1b263b; font-size: 2.2rem; margin-bottom: 30px;">Our Brilliant Educators</h2>
+            
+            <img src="1000002980.jfif" alt="Shree Bhanu School Teachers and Staff" class="staff-banner">
+
+            <p class="intro-text">
+                Our faculty consists of exceptionally skilled individuals driven by the target of innovative mentorship. They carefully blend empathy with strict academic principles to construct an environment where students feel eager to study and thrive daily.
+            </p>
+
+            <div class="teacher-highlights">
+                <div class="highlight-box">
+                    <h4>Experienced Guides</h4>
+                    <p>Bringing years of profound academic excellence to ensure deep clarity of subjects and textbook criteria.</p>
+                </div>
+                <div class="highlight-box">
+                    <h4>Technical & Practical Focus</h4>
+                    <p>Our dedicated IT and computer science instructors prepare modern engineering students with cutting-edge lab skills.</p>
+                </div>
+                <div class="highlight-box">
+                    <h4>Passionate Mentorship</h4>
+                    <p>Beyond traditional classrooms, our educators work patiently to evaluate individual student potential and promote creativity.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-principal" class="page-section">
+            <div class="profile-wrapper">
+                
+                <div class="profile-image-container">
+                    <img src="1000002981.jfif" alt="Principal Damoumar Kuwar" class="principal-img">
+                </div>
+
+                <div class="profile-details">
+                    <h2>Damoumar Kuwar</h2>
+                    <div class="subtitle">Principal / Headteacher</div>
+                    
+                    <div class="message-content">
+                        <p>Greetings and welcome to our official institution space. At Shree Bhanu Secondary School, we collectively stand by the values of dedication, hard work, and modern alignment.</p>
+                        
+                        <div class="quote-box">
+                            "True education is about unleashing the innate capabilities of our youth. With our Nursery to 12 educational design and technical Computer Engineering systems, we unlock endless possibilities."
+                        </div>
+                        
+                        <p>Our teachers work relentlessly to secure a bright future for every child stepping onto our campus. We warmly invite students, guardians, and global well-wishers to collaborate with us on our march toward absolute academic and technological brilliance.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Shree Bhanu Secondary School. Developed beautifully for web presentation.</p>
+    </footer>
+
+    <script>
+        function switchPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => section.classList.remove('active-section'));
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById('page-' + pageId).classList.add('active-section');
+            document.getElementById('btn-' + pageId).classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
